@@ -3,15 +3,55 @@ import streamlit as st
 from story import generate_story
 
 st.set_page_config(
-    page_title="AI Story Creator",
-    page_icon="",
+    page_title="StoryCraft | AI Story Creator",
+    page_icon="S",
     layout="centered"
 )
 
-st.title("AI Story Creator")
-st.write("Create magical stories for little imaginations!")
+st.markdown("""
+<style>
+    .main-title {
+        text-align: center;
+        font-size: 38px;
+        font-weight: 700;
+        letter-spacing: -1px;
+    }
+
+    .subtitle {
+        text-align: center;
+        color: #9CA3AF;
+        font-size: 16px;
+        margin-bottom: 30px;
+    }
+
+    div.stButton > button {
+        border-radius: 10px;
+        font-weight: 600;
+        height: 48px;
+    }
+
+    .story-card {
+        padding: 24px;
+        border: 1px solid rgba(128,128,128,0.25);
+        border-radius: 14px;
+        margin-top: 20px;
+    }
+</style>
+""", unsafe_allow_html=True)
+
+st.markdown(
+    '<div class="main-title">StoryCraft</div>',
+    unsafe_allow_html=True
+)
+
+st.markdown(
+    '<div class="subtitle">Where little imaginations become big adventures.</div>',
+    unsafe_allow_html=True
+)
 
 st.divider()
+
+st.subheader("Create your story")
 
 age = st.slider(
     "Child's age",
@@ -22,8 +62,14 @@ age = st.slider(
 
 theme = st.selectbox(
     "Choose a story theme",
-    ["Adventure", "Fantasy", "Friendship",
-     "Animals", "Space", "Moral Story"]
+    [
+        "Adventure",
+        "Fantasy",
+        "Friendship",
+        "Animals",
+        "Space",
+        "Moral Story"
+    ]
 )
 
 character = st.text_input(
@@ -36,12 +82,13 @@ length = st.selectbox(
     ["Short", "Medium", "Long"]
 )
 
-if st.button("Generate My Story", use_container_width=True):
+if st.button("Generate Story", use_container_width=True):
 
     if not character.strip():
         st.warning("Please enter a character!")
+
     else:
-        with st.spinner("Creating your magical story..."):
+        with st.spinner("Creating your story..."):
 
             try:
                 story = generate_story(
@@ -50,9 +97,10 @@ if st.button("Generate My Story", use_container_width=True):
 
                 st.success("Your story is ready!")
 
-                st.markdown(story)
+                st.markdown(
+                    f'<div class="story-card">{story}</div>',
+                    unsafe_allow_html=True
+                )
 
             except Exception as e:
-                st.error(f"Error: {str(e)}")
-                st.exception(e)
-
+                st.error(f"Story generation failed: {str(e)}")
