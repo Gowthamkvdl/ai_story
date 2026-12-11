@@ -1,14 +1,23 @@
 import os
-from google import genai
+import streamlit as st
 from dotenv import load_dotenv
+from google import genai
 
 load_dotenv()
 
-client = genai.Client(
-    api_key=os.getenv("GEMINI_API_KEY")
-)
+def get_secret(key, default=None):
+    try:
+        return st.secrets[key]
+    except Exception:
+        return os.getenv(key, default)
 
-MODEL = os.getenv("GEMINI_MODEL")
+api_key = get_secret("GEMINI_API_KEY")
+MODEL = get_secret("GEMINI_MODEL", "gemini-2.5-flash-lite")
+
+if not api_key:
+    raise ValueError("Gemini API key is missing")
+
+client = genai.Client(api_key=api_key)
 
 
 def generate_story(age, theme, character, length):
